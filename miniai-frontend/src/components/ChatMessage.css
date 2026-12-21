@@ -9,18 +9,31 @@
   margin: 20px 0 10px;
 }
 
+/* Code blocks */
 .message-content pre {
-  background: #1e1e1e;
-  color: white;
+  background: #211d30;
+  color: #f4f0fa;
   padding: 16px;
+  border: 1px solid #393249;
   border-radius: 10px;
   overflow-x: auto;
 }
 
+/* Inline code */
 .message-content code {
-  background: #f1f1f1;
+  background: #29233a;
+  color: #c4a9ff;
   padding: 3px 6px;
   border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* Remove inline styling from code inside code blocks */
+.message-content pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
 }
 
 .message-content ul,
@@ -29,5 +42,5 @@
 }
 
 .message-content a {
-  color: #646cff;
+  color: #a78bfa;
 }
