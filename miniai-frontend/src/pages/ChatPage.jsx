@@ -3,33 +3,33 @@ import { useEffect, useRef, useState } from "react";
 import ChatHeader from "../components/ChatHeader";
 import ChatMessage from "../components/ChatMessage";
 import ChatInput from "../components/ChatInput";
-
+import SuggestionCard from "../components/home/SuggestionCard";
 import { sendMessage } from "../services/chatService";
 
 import "./ChatPage.css";
 
 const suggestions = [
   {
-    title: "Learn about AI",
-    description: "Explain artificial intelligence to me.",
+    title: "Explore Artificial Intelligence",
+    description: "Discover AI concepts and how they work.",
     prompt: "I want to learn artificial intelligence. Where should I start?",
     icon: "✦",
   },
   {
-    title: "Explore LLMs",
-    description: "Understand how language models work.",
+    title: "Understand LLMs",
+    description: "Explore how language models work.",
     prompt: "Explain how Large Language Models work.",
     icon: "◈",
   },
   {
-    title: "Improve my coding",
-    description: "Help me become a better developer.",
+    title: "Improve My Coding",
+    description: "Become a more confident developer.",
     prompt: "Give me a roadmap to improve my programming skills.",
     icon: "⌘",
   },
   {
-    title: "Learn something new",
-    description: "Discover an interesting tech concept.",
+    title: "Discover Something New",
+    description: "Explore interesting technology concepts.",
     prompt: "Teach me an interesting concept in computer science.",
     icon: "✧",
   },
@@ -42,9 +42,7 @@ function ChatPage() {
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: "smooth",
-    });
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
   const handleSend = async (text) => {
@@ -52,13 +50,11 @@ function ChatPage() {
 
     if (!message || loading) return;
 
-    const userMessage = {
-      id: Date.now(),
-      message,
-      sender: "user",
-    };
+    setMessages((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), message, sender: "user" },
+    ]);
 
-    setMessages((previous) => [...previous, userMessage]);
     setLoading(true);
 
     try {
@@ -68,21 +64,22 @@ function ChatPage() {
         throw new Error("Empty response from AI");
       }
 
-      const aiMessage = {
-        id: Date.now() + 1,
-        message: response.reply,
-        sender: "ai",
-      };
-
-      setMessages((previous) => [...previous, aiMessage]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: crypto.randomUUID(),
+          message: response.reply,
+          sender: "ai",
+        },
+      ]);
     } catch (error) {
       console.error("Chat error:", error);
 
-      setMessages((previous) => [
-        ...previous,
+      setMessages((prev) => [
+        ...prev,
         {
-          id: Date.now() + 1,
-          message: "I'm sorry, something went wrong. Please try again.",
+          id: crypto.randomUUID(),
+          message: "Something went wrong. Please try again.",
           sender: "ai",
         },
       ]);
@@ -97,43 +94,36 @@ function ChatPage() {
 
       <main className="chat-main">
         {messages.length === 0 ? (
-          <div className="welcome-section">
-            <div className="welcome-icon">✦</div>
-
-            <span className="welcome-label">YOUR AI ASSISTANT</span>
-
+          <section className="welcome-section">
             <h1>
-              Hello there,
+              Learn. Explore.
               <br />
-              <span>What shall we explore?</span>
+              <span>Think beyond.</span>
             </h1>
 
             <p className="welcome-description">
-              I'm MiniAI, your personal AI assistant. Ask me anything, explore
-              new ideas, or learn something new.
+              Welcome to MiniAI. Explore artificial intelligence, understand
+              complex concepts, and grow your knowledge.
             </p>
+
+            <div className="suggestions-heading">
+              <span>Choose a topic to explore</span>
+            </div>
 
             <div className="suggestions-grid">
               {suggestions.map((item) => (
-                <button
-                  className="suggestion-card"
+                <SuggestionCard
                   key={item.title}
+                  icon={item.icon}
+                  title={item.title}
+                  description={item.description}
                   onClick={() => handleSend(item.prompt)}
-                  disabled={loading}
-                >
-                  <span className="suggestion-icon">{item.icon}</span>
-
-                  <span className="suggestion-title">{item.title}</span>
-
-                  <span className="suggestion-description">
-                    {item.description}
-                  </span>
-                </button>
+                />
               ))}
             </div>
-          </div>
+          </section>
         ) : (
-          <div className="messages-container">
+          <section className="messages-container">
             {messages.map((msg) => (
               <ChatMessage
                 key={msg.id}
@@ -144,19 +134,19 @@ function ChatPage() {
 
             {loading && (
               <div className="typing-indicator">
-                <span className="typing-dot"></span>
-                <span className="typing-dot"></span>
-                <span className="typing-dot"></span>
+                <span className="typing-dot" />
+                <span className="typing-dot" />
+                <span className="typing-dot" />
                 <span className="typing-text">MiniAI is thinking...</span>
               </div>
             )}
 
             <div ref={messagesEndRef} />
-          </div>
+          </section>
         )}
       </main>
 
-      <ChatInput onSend={handleSend} />
+      <ChatInput onSend={handleSend} loading={loading} />
 
       <p className="chat-disclaimer">
         MiniAI can make mistakes. Verify important information.

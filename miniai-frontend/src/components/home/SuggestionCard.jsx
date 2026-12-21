@@ -1,17 +1,11 @@
 import "./SuggestionCard.css";
 
-function SuggestionCard({ icon, title, description, prompt, onClick }) {
+function SuggestionCard({ icon, title, description, onClick }) {
   return (
-    <button className="suggestion-card" onClick={onClick}>
+    <button className="suggestion-card" onClick={onClick} type="button">
       <span className="suggestion-icon">{icon}</span>
-
       <h3>{title}</h3>
-
       <p>{description}</p>
-
-      <span className="suggestion-prompt">{prompt}</span>
-
-      <span className="card-arrow">↗</span>
     </button>
   );
 }

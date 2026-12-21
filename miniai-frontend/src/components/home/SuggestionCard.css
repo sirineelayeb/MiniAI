@@ -1,0 +1,64 @@
+.suggestion-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #211d30;
+  border: 1px solid #393249;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.suggestion-card:hover {
+  background: #29233a;
+  border-color: #a78bfa;
+  transform: translateY(-3px);
+}
+
+.suggestion-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.12);
+  color: #c4a9ff;
+  font-size: 21px;
+}
+
+.suggestion-content {
+  flex: 1;
+}
+
+.suggestion-content h3 {
+  margin: 0 0 6px;
+  color: #f4f0fa;
+  font-size: 15px;
+}
+
+.suggestion-content p {
+  margin: 0;
+  color: #a49bb5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.suggestion-arrow {
+  color: #a78bfa;
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.suggestion-card:hover .suggestion-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 600px) {
+  .suggestion-card {
+    padding: 16px;
+  }
+}
