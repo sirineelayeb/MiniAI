@@ -7,12 +7,14 @@ async function bootstrap() {
   });
 
   app.enableCors({
-    origin: 'http://localhost:5173',
+    origin: true,
   });
 
-  await app.listen(3000);
+  const port = process.env.PORT ?? 3000;
 
-  console.log('MiniAI backend running on http://localhost:3000');
+  await app.listen(port);
+
+  console.log(`MiniAI backend running on port ${port}`);
 }
 
 bootstrap();
