@@ -1,8 +1,16 @@
+import { FiActivity } from "react-icons/fi";
+import Logo from "./Logo";
+import "./ChatHeader.css";
+
 function ChatHeader() {
   return (
     <header className="chat-header">
-      <h2>MiniAI Assistant</h2>
-      <span>● Online</span>
+      <Logo variant="header" />
+
+      <div className="header-status">
+        <FiActivity />
+        <span>AI Assistant</span>
+      </div>
     </header>
   );
 }

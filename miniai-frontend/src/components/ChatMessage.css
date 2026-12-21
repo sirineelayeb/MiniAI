@@ -1,0 +1,33 @@
+.message-content {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+  margin: 20px 0 10px;
+}
+
+.message-content pre {
+  background: #1e1e1e;
+  color: white;
+  padding: 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.message-content code {
+  background: #f1f1f1;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.message-content ul,
+.message-content ol {
+  padding-left: 24px;
+}
+
+.message-content a {
+  color: #646cff;
+}

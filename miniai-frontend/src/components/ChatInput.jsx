@@ -1,28 +1,51 @@
 import { useState } from "react";
+import { FiArrowUp } from "react-icons/fi";
+import "./ChatInput.css";
 
-function ChatInput({ onSend }) {
+function ChatInput({ onSend, loading = false }) {
   const [message, setMessage] = useState("");
 
   const handleSend = () => {
-    if (!message.trim()) return;
+    const trimmedMessage = message.trim();
 
-    onSend(message);
+    if (!trimmedMessage || loading) return;
+
+    onSend(trimmedMessage);
     setMessage("");
   };
 
-  return (
-    <div className="chat-input">
-      <input
-        type="text"
-        placeholder="Ask MiniAI anything..."
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") handleSend();
-        }}
-      />
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
 
-      <button onClick={handleSend}>Send</button>
+  return (
+    <div className="chat-input-wrapper">
+      <div className="chat-input">
+        <textarea
+          placeholder="Message MiniAI..."
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          onKeyDown={handleKeyDown}
+          rows={1}
+          disabled={loading}
+        />
+
+        <button
+          className="send-button"
+          onClick={handleSend}
+          disabled={!message.trim() || loading}
+          aria-label="Send message"
+        >
+          <FiArrowUp />
+        </button>
+      </div>
+
+      <p className="input-hint">
+        Press <kbd>Enter</kbd> to send · <kbd>Shift + Enter</kbd> for a new line
+      </p>
     </div>
   );
 }

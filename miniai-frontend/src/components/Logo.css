@@ -1,0 +1,44 @@
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a78bfa, #e9a6c7);
+  color: white;
+  font-size: 24px;
+  transition: transform 0.25s ease;
+}
+
+.logo-brand:hover .logo-icon {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.logo-info h2 {
+  margin: 0;
+  color: #f4f0fa;
+  font-size: 20px;
+}
+
+.logo-info span {
+  color: #a49bb5;
+  font-size: 12px;
+}
+
+.logo-home .logo-info h2 {
+  font-size: 22px;
+}
+
+.logo-home .logo-icon {
+  width: 40px;
+  height: 40px;
+}

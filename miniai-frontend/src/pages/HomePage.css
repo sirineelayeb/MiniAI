@@ -1,0 +1,73 @@
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+.home-main {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 65px 25px;
+  flex: 1;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+  .suggestions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-main {
+    padding-top: 45px;
+  }
+}
+
+@media (max-width: 550px) {
+  .home-navbar {
+    padding: 0 20px;
+  }
+
+  .home-main {
+    padding: 35px 20px;
+  }
+
+  .hero-section {
+    margin-bottom: 65px;
+    padding-top: 25px;
+  }
+
+  .hero-section h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 10px;
+  }
+
+  .suggestions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .suggestion-card > p {
+    min-height: auto;
+  }
+
+  .home-footer {
+    padding: 20px;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
